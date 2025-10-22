@@ -1,4 +1,3 @@
-// internal/cli/cmd_ask.go
 package cli
 
 import (
@@ -6,16 +5,30 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
+	"github.com/spf13/viper"
+	"github.com/btoone/ai-dev-assistant/internal/llm"
 )
 
 func init() {
 	cmd := &cobra.Command{
 		Use:   "ask <question>",
-		Short: "Ask a question about the current repo (uses embeddings + RAG)",
+		Short: "Ask a question (uses selected LLM provider)",
 		Args:  cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			q := strings.Join(args, " ")
-			fmt.Printf("Asking: %s (stub)\n", q)
+
+			client, err := llm.NewClientFromConfig()
+			if err != nil {
+				return err
+			}
+
+			fmt.Printf("🤖 Using provider: %s\n\n", viper.GetString("provider"))
+			answer, err := client.Chat(q)
+			if err != nil {
+				return err
+			}
+
+			fmt.Printf("🧠 %s\n", answer)
 			return nil
 		},
 	}
