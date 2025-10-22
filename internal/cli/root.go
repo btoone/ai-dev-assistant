@@ -1,4 +1,3 @@
-// internal/cli/root.go
 package cli
 
 import (
@@ -26,7 +25,8 @@ func init() {
 
 	// Environment + config defaults
 	viper.SetEnvPrefix("AI_DEV")
-	viper.AutomaticEnv() // reads AI_DEV_OPENAI_API_KEY, etc.
+	// Reads AI_DEV_OPENAI_API_KEY, etc.
+	viper.AutomaticEnv()
 
 	// Defaults
 	viper.SetDefault("store_dir", "~/.ai_dev_assistant/memory")
@@ -43,7 +43,8 @@ func init() {
 			viper.SetConfigName(".ai_dev_assistant")
 			viper.SetConfigType("yaml")
 		}
-		_ = viper.ReadInConfig() // ignore missing file
+		// ignore missing file
+		_ = viper.ReadInConfig()
 	})
 }
 
