@@ -38,17 +38,17 @@ ollama serve
 ollama pull llama3
 
 # Ask a question
-AI_DEV_PROVIDER=ollama AI_DEV_MODEL=llama3 ./ai ask "Explain Go interfaces"
+AI_DEV_PROVIDER=ollama AI_DEV_MODEL=llama3 bin/ai ask "Explain Go interfaces"
 
 # ☁️  Use OpenAI (cloud)
 AI_DEV_PROVIDER=openai \
 AI_DEV_OPENAI_API_KEY=sk-your-key \
 AI_DEV_MODEL=gpt-4o-mini \
-./ai ask "Give me a haiku about concurrency in Go"
+bin/ai ask "Give me a haiku about concurrency in Go"
 
 # 🔄 Switch models inline
-AI_DEV_PROVIDER=ollama AI_DEV_MODEL=mistral ./ai ask "Summarize the Go type system"
+AI_DEV_PROVIDER=ollama AI_DEV_MODEL=mistral bin/ai ask "Summarize the Go type system"
 
 # 🩺 Diagnostics
-./ai info
+bin/ai info
 ```
