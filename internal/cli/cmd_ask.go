@@ -22,7 +22,7 @@ func init() {
 				return err
 			}
 
-			fmt.Printf("🤖 Using provider: %s\n\n", viper.GetString("provider"))
+			fmt.Printf("🤖 Using provider: %s / %s\n\n", viper.GetString("provider"), viper.GetString("model"))
 			answer, err := client.Chat(q)
 			if err != nil {
 				return err
